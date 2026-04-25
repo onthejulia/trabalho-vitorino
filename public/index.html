@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    
+    <!-- Login Screen -->
+    <div id="login-screen" class="page active">
+        <div class="login-box glass">
+            <h2 class="brand">API Dashboard</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">Sign in to continue</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <input type="text" placeholder="Username (try 'admin')" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Password (any)" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App Container (Hidden until login) -->
+    <div id="app" style="display: none;">
+        <!-- Sidebar -->
+        <nav id="sidebar">
+            <div class="brand">API Dashboard</div>
+            <ul class="nav-links">
+                <li><a href="#dashboard" data-page="dashboard" class="active">Dashboard</a></li>
+                <li><a href="#users" data-page="users">Users</a></li>
+                <li><a href="#projects" data-page="projects">Projects</a></li>
+                <li><a href="#reports" data-page="reports">Reports</a></li>
+                <li><a href="#settings" data-page="settings">Settings</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main id="main-content">
+            
+            <!-- Dashboard Page -->
+            <section id="dashboard" class="page">
+                <div class="page-header">
+                    <h1>Dashboard</h1>
+                    <p style="color: var(--text-secondary)">Overview of your API data.</p>
+                </div>
+                <div class="grid">
+                    <div class="card glass">
+                        <h3>Total Users</h3>
+                        <p id="dash-users-count">Loading...</p>
+                    </div>
+                    <div class="card glass">
+                        <h3>Active Projects</h3>
+                        <p id="dash-projects-count">Loading...</p>
+                    </div>
+                    <div class="card glass">
+                        <h3>Generated Reports</h3>
+                        <p id="dash-reports-count">Loading...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users Page -->
+            <section id="users" class="page">
+                <div class="page-header">
+                    <h1>Users</h1>
+                </div>
+                <div class="glass" style="padding: 1px;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <tr><td colspan="3">Loading data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Projects Page -->
+            <section id="projects" class="page">
+                <div class="page-header">
+                    <h1>Projects</h1>
+                </div>
+                <div class="grid" id="projects-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- Reports Page -->
+            <section id="reports" class="page">
+                <div class="page-header">
+                    <h1>Reports</h1>
+                </div>
+                <div class="glass" style="padding: 1px;">
+                    <ul id="reports-list" style="list-style: none; padding: 1.5rem;">
+                        <li>Loading reports...</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="settings" class="page">
+                <div class="page-header">
+                    <h1>Settings</h1>
+                    <p style="color: var(--text-secondary)">Application configuration loaded from environment variables.</p>
+                </div>
+                <div class="card glass" style="max-width: 600px;">
+                    <div class="settings-group">
+                        <span class="settings-label">Application Name</span>
+                        <div class="settings-value" id="setting-appname">Loading...</div>
+                    </div>
+                    <div class="settings-group">
+                        <span class="settings-label">Server Status</span>
+                        <div class="settings-value" id="setting-status">Loading...</div>
+                    </div>
+                    <div class="settings-group">
+                        <span class="settings-label">App Environment (APP_ENV)</span>
+                        <div class="settings-value" id="setting-env">Loading...</div>
+                    </div>
+                    <div class="settings-group">
+                        <span class="settings-label">App Version (APP_VERSION)</span>
+                        <div class="settings-value" id="setting-version">Loading...</div>
+                    </div>
+                    <div class="settings-group">
+                        <span class="settings-label">API URL (API_URL)</span>
+                        <div class="settings-value" id="setting-apiurl">Loading...</div>
+                    </div>
+                    <div class="settings-group">
+                        <span class="settings-label">Uptime</span>
+                        <div class="settings-value" id="setting-uptime">Loading...</div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/api.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
